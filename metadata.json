@@ -1,0 +1,6 @@
+{
+  "ruleset": "sap-sentinel",
+  "version": "0.3.0",
+  "min_cli_version": "0.3.0",
+  "description": "SAP Sentinel official ruleset"
+}
