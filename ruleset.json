@@ -1,5 +1,67 @@
 {
   "rules": [
+
+   {
+  "id": "BTP-DEST-TRIAL-001",
+  "title": "Destination points to SAP BTP trial endpoint",
+  "severity": "medium",
+  "patterns": [
+    "\"URL\"\\s*:\\s*\"[^\"]*(?:-trial|\\.trial\\.|us\\d+-trial)[^\"]*\""
+  ],
+  "description": "Destination URLs pointing to SAP BTP trial landscapes should not be used in regulated or production environments."
+    },
+
+
+   {
+  "id": "BTP-DEST-AUTH-002",
+  "title": "Destination uses stored client secret",
+  "severity": "high",
+  "patterns": [
+    "\"Authentication\"\\s*:\\s*\"OAuth2ClientCredentials\"[\\s\\S]*?\"clientSecret\""
+  ],
+  "description": "Destination uses OAuth client credentials with a stored client secret, increasing credential exposure risk."
+    },
+
+    {
+  "id": "BTP-DEST-CC-003",
+  "title": "Cloud Connector destination with weak authentication",
+  "severity": "critical",
+  "patterns": [
+    "\"ProxyType\"\\s*:\\s*\"OnPremise\"[\\s\\S]*?\"Authentication\"\\s*:\\s*\"BasicAuthentication\""
+  ],
+  "description": "Cloud Connector destinations must not use basic authentication due to credential theft and lateral movement risk."
+    },
+
+    {
+  "id": "BTP-DEST-TLS-004",
+  "title": "Destination disables TLS certificate validation",
+  "severity": "high",
+  "patterns": [
+    "\"TrustAll\"\\s*:\\s*\"?true\"?"
+  ],
+  "description": "Destination disables TLS certificate validation, enabling man-in-the-middle attacks."
+    },
+
+    {
+  "id": "BTP-DEST-CC-005",
+  "title": "Cloud Connector destination without location restriction",
+  "severity": "high",
+  "patterns": [
+    "\"ProxyType\"\\s*:\\s*\"OnPremise\"(?![\\s\\S]*?\"CloudConnectorLocationId\")"
+  ],
+  "description": "Cloud Connector destination does not restrict the connector location, increasing blast radius across connectors."
+    },
+
+    {
+  "id": "BTP-DEST-AUTH-006",
+  "title": "Internet destination uses Basic Authentication",
+  "severity": "high",
+  "patterns": [
+    "\"ProxyType\"\\s*:\\s*\"Internet\"[\\s\\S]*?\"Authentication\"\\s*:\\s*\"BasicAuthentication\""
+  ],
+  "description": "Internet-facing destinations should not use Basic Authentication due to credential exposure risk."
+    },
+
     {
       "id": "SAP_DEST_INSECURE_HTTP",
       "severity": "high",
